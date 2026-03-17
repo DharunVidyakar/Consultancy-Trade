@@ -1,0 +1,289 @@
+/* ---------- FILTER SIDEBAR BACKDROP ---------- */
+.filter-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- FILTER SIDEBAR ---------- */
+.filter-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 360px;
+  max-width: 90vw;
+  background: #fff;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.2);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  animation: slideInLeft 0.3s ease;
+  overflow: hidden;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.filter-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.05), rgba(236, 72, 153, 0.05));
+}
+
+.filter-sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.filter-icon {
+  font-size: 1.3rem;
+}
+
+.filter-sidebar-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.filter-sidebar-close:hover {
+  background: #e5e7eb;
+  transform: rotate(90deg);
+}
+
+/* ---------- FILTER SIDEBAR CONTENT ---------- */
+.filter-sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 0;
+}
+
+.filter-sidebar-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filter-sidebar-content::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.filter-sidebar-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.filter-sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ---------- ACCORDION SECTIONS ---------- */
+.filter-accordion-section {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.filter-accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.filter-accordion-header:hover {
+  background: rgba(249, 115, 22, 0.05);
+}
+
+.accordion-icon {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f97316;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.filter-accordion-content {
+  padding: 0 1.5rem 1rem;
+  animation: slideDown 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- FILTER INPUT FIELDS ---------- */
+.filter-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filter-input-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.filter-input-field input {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1px solid #6b7280;
+  font-size: 0.85rem;
+  color: #000;
+  background: #fff;
+  outline: none;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.filter-input-field input::placeholder {
+  color: #9ca3af;
+}
+
+.filter-input-field input:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+}
+
+/* ---------- FILTER SIDEBAR ACTIONS ---------- */
+.filter-sidebar-actions {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.filter-apply-btn,
+.filter-clear-btn {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.filter-apply-btn {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  color: white;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.filter-apply-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+}
+
+.filter-apply-btn:active {
+  transform: translateY(0);
+}
+
+.filter-clear-btn {
+  background: #f3f4f6;
+  color: #374151;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.filter-clear-btn:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.filter-clear-btn:active {
+  transform: translateY(0);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 640px) {
+  .filter-sidebar {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .filter-sidebar-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .filter-sidebar-title {
+    font-size: 1.1rem;
+  }
+
+  .filter-accordion-header {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .filter-accordion-content {
+    padding: 0 1.25rem 0.875rem;
+  }
+
+  .filter-sidebar-actions {
+    padding: 1rem 1.25rem;
+  }
+}
+
