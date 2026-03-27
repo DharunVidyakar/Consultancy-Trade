@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const tradeSchema = new mongoose.Schema({
-  date: { type: String }, // kept for backward compatibility
+  date: { type: String },
   purchaseDate: { type: String },
   saleDate: { type: String },
   purchaseParty: { type: String, required: true },
